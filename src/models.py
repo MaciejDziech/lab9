@@ -78,6 +78,7 @@ class Tenant(BaseModel):
 
 
 class TenantBlacklistEntry(BaseModel):
+    
     """
     A blacklist entry for a tenant in the apartment management system.
     """
@@ -96,6 +97,7 @@ class TenantBlacklistEntry(BaseModel):
 
 
 class Transfer(BaseModel):
+    
     """
     A transfer model representing a financial transaction in the apartment management system.
     """
@@ -109,7 +111,9 @@ class Transfer(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["Transfer"]:
+        
         """Load transfers from a JSON file and return a list of Transfer instances."""
+        
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
@@ -118,6 +122,7 @@ class Transfer(BaseModel):
 
 
 class Bill(BaseModel):
+    
     """
     A bill model representing a financial obligation in the apartment management system.
     """
@@ -131,6 +136,7 @@ class Bill(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["Bill"]:
+        
         """Load bills from a JSON file and return a list of Bill instances."""
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
@@ -140,6 +146,7 @@ class Bill(BaseModel):
 
 
 class ApartmentSettlement(BaseModel):
+    
     """
     An apartment settlement model representing the financial summary for an apartment
     in a given month and year.
@@ -155,6 +162,7 @@ class ApartmentSettlement(BaseModel):
 
 
 class TenantSettlement(BaseModel):
+    
     """
     A tenant settlement model representing the financial summary for a tenant
     in a given month and year.
@@ -170,6 +178,7 @@ class TenantSettlement(BaseModel):
 
 
 class ApartmentEvent(BaseModel):
+    
     """
     An apartment event model representing an event or issue related to an apartment.
     """
@@ -183,6 +192,7 @@ class ApartmentEvent(BaseModel):
 
     @staticmethod
     def from_json_file(file_path: str) -> List["ApartmentEvent"]:
+        
         """Load apartment events from a JSON file."""
         data = None
         with open(file_path, "r", encoding="utf-8") as file:
